@@ -53,11 +53,11 @@ Technologies Used
 Team Members
 
 Team Member	Responsibilities
-Abu Bakar	Add, Sort, Save
-Faiq	Display, Visibility Analysis, Search Comparison
-Eshaal	Linear Search, Binary Search, Statistics
-Wareesha	Update, Object-wise Analysis, Main Menu
-Areeb	Delete, Bar Chart, Load
+Abu Bakar	Add, Sort, Save.   
+Faiq	Display, Visibility Analysis, Search Comparison. 
+Eshaal	Linear Search, Binary Search, Statistics. 
+Wareesha	Update, Object-wise Analysis, Main Menu. 
+Areeb	Delete, Bar Chart, Load. 
 
 How It Works
 
