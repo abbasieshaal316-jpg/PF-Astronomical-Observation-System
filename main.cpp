@@ -1,7 +1,7 @@
 /*
 
 ASTRONOMY OBSERVATION ANALYZER
-Programming Fundamentals Project
+
 
 */
 
