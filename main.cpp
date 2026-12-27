@@ -37,8 +37,28 @@ ASTRONOMY OBSERVATION ANALYZER
 
 // ========================================
 // FUNCTION 6: deleteObservation()
-// Assigned to: AREEB
-// Areeb will write his code here.
+bool deleteObservation(Observation *records, int &recordCount, int targetID)
+{
+    if (recordCount == 0)
+    {
+        cout << "No observations to delete" << endl;
+        return false;
+    }
+    int comparisonCount = 0;
+    int index = searchObservation(records, recordCount, targetID, comparisonCount);
+    if (index == -1)
+    {
+        cout << "Observation not found!" << endl;
+        return false;
+    }
+    for (int i = index; i < recordCount - 1; i++)
+    {
+        records[i] = records[i + 1];
+    }
+    recordCount--;
+    cout << "Observation deleted successfully!" << endl;
+    return true;
+}
 // ========================================
 
 // ========================================
