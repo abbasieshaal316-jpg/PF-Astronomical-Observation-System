@@ -4,7 +4,9 @@ ASTRONOMY OBSERVATION ANALYZER
 
 
 */
-
+#include <iostream>
+#include <string>
+#include <iomanip>
 // ========================================
 // FUNCTION 1: addObservation()
 bool addObservation(Observation *records, int &recordCount, int maxRecords){
@@ -148,6 +150,23 @@ bool addObservation(Observation *records, int &recordCount, int maxRecords){
 // Assigned to: FAIQ
 // Faiq will write his code here.
 // ========================================
+void displayObservations(Observation*observation, int recordCount){
+    if recordCount == 0{
+    cout << "No Observations to Display." ;
+    return ;
+}
+cout << "\n\t\t\tASTRONOMICAL OBSERVATIONS\n";
+cout << "---------------------------------------------------------------------------------------------\n";
+cout << left << setw(5) << "ID"<< setw(16) << "Object Name" << setw(14) << "Object Type" << setw(14) << "Date"  << setw(11) << "Duration"<< setw(13) << "Visibility"<< setw(16) << "Observer"<< setw(10) << "Magnitude" << endl ;
+cout << "---------------------------------------------------------------------------------------------\n";
+for (int i =0; i <recordCount; i++){
+    {
+        cout << left << setw(5)  << observations[i].id<< setw(16) << observations[i].objectName<< setw(14) << observations[i].objectType<< setw(14) << observations[i].observationDate<< setw(11) << observations[i].duration<< setw(13) << observations[i].visibility<< setw(16) << observations[i].observerName<< setw(10) << observations[i].apparentMagnitude<< endl;
+    }
+}
+cout << "---------------------------------------------------------------------------------------------\n";
+}
+
 
 // ========================================
 // FUNCTION 3: searchObservation()
@@ -204,6 +223,8 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
 }
 // ========================================
 
+// Part 5 :Wareesha 
+//=========================
 bool deleteObservation(Observation *records, int &recordCount, int targetID)
 {
     if (recordCount == 0)
