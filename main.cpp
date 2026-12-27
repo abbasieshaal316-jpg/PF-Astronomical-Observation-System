@@ -87,8 +87,22 @@ bool deleteObservation(Observation *records, int &recordCount, int targetID)
 
 // ========================================
 // FUNCTION 11: generateBarChart()
-// Assigned to: AREEB
-// Areeb will write his code here.
+void generateBarChart(string *labels, int *counts, int categoryCount)
+{
+    if (categoryCount == 0)
+    {
+        return;
+    }
+    for (int i = 0; i < categoryCount; i++)
+    {
+        cout << labels[i] << ": ";
+        for (int j = 0; j < counts[i]; j++)
+        {
+            cout << "*";
+        }
+        cout << " (" << counts[i] << ")" << endl;
+    }
+}
 // ========================================
 
 // ========================================
