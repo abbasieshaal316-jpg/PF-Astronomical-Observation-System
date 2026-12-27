@@ -7,6 +7,7 @@ ASTRONOMY OBSERVATION ANALYZER
 #include <iostream>
 #include <string>
 #include <iomanip>
+
 // ========================================
 // FUNCTION 1: addObservation()
 bool addObservation(Observation *records, int &recordCount, int maxRecords){
@@ -39,7 +40,7 @@ bool addObservation(Observation *records, int &recordCount, int maxRecords){
 
       while (true){
         cout<< "Entre Object Type (Star, Planet, Galaxy, Nebula, Other):";
-        getline(cin, newRcord.objectType);
+        getline(cin, newRecord.objectType);
         if (newRecord.objectType == "Star" || newRecord.objectType == "Planet" || newRecord.objectType == "Galaxy" || newRecord.objectType == "Nebula" || newRecord.objectType == "Other"){
             break;
         }
@@ -143,6 +144,7 @@ bool addObservation(Observation *records, int &recordCount, int maxRecords){
 
     return true;
 }
+
 // ========================================
 
 // ========================================
@@ -150,8 +152,8 @@ bool addObservation(Observation *records, int &recordCount, int maxRecords){
 // Assigned to: FAIQ
 // Faiq will write his code here.
 // ========================================
-void displayObservations(Observation*observation, int recordCount){
-    if recordCount == 0{
+void displayObservations(Observation*records, int recordCount){
+    if (recordCount == 0){
     cout << "No Observations to Display." ;
     return ;
 }
@@ -159,11 +161,11 @@ cout << "\n\t\t\tASTRONOMICAL OBSERVATIONS\n";
 cout << "---------------------------------------------------------------------------------------------\n";
 cout << left << setw(5) << "ID"<< setw(16) << "Object Name" << setw(14) << "Object Type" << setw(14) << "Date"  << setw(11) << "Duration"<< setw(13) << "Visibility"<< setw(16) << "Observer"<< setw(10) << "Magnitude" << endl ;
 cout << "---------------------------------------------------------------------------------------------\n";
-for (int i =0; i <recordCount; i++){
+for (int i =0; i <recordCount; i++)
     {
-        cout << left << setw(5)  << observations[i].id<< setw(16) << observations[i].objectName<< setw(14) << observations[i].objectType<< setw(14) << observations[i].observationDate<< setw(11) << observations[i].duration<< setw(13) << observations[i].visibility<< setw(16) << observations[i].observerName<< setw(10) << observations[i].apparentMagnitude<< endl;
+        cout << left << setw(5)  << records[i].id<< setw(16) << records[i].objectName<< setw(14) << records[i].objectType<< setw(14) << records[i].observationDate<< setw(11) << records[i].duration<< setw(13) << records[i].visibility<< setw(16) << records[i].observerName<< setw(10) << records[i].apparentMagnitude<< endl;
     }
-}
+
 cout << "---------------------------------------------------------------------------------------------\n";
 }
 
@@ -173,7 +175,7 @@ cout << "-----------------------------------------------------------------------
 // Assigned to: ESHAAL
 // Eshaal will write her code here.
 // ========================================
-int searchObservation(Observation *records, int recordCount, int targetID, int &comparisonCount)
+int searchObservation(Observation*records, int recordCount, int targetID, int &comparisonCount)
 {
     comparisonCount = 0;
     for (int i = 0; i < recordCount; i++)
@@ -225,6 +227,11 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
 
 // Part 5 :Wareesha 
 //=========================
+
+
+
+//=========================
+//Part 6:Areeb
 bool deleteObservation(Observation *records, int &recordCount, int targetID)
 {
     if (recordCount == 0)
@@ -265,7 +272,48 @@ bool deleteObservation(Observation *records, int &recordCount, int targetID)
 // Assigned to: FAIQ
 // Faiq will write his code here.
 // ========================================
+void visibilityAnalysis(Observation*records, int recordCount){
+    if (recordCount == 0){
+        cout << "No Observation to Analyze" ;
+        return ;
+    }
+    int excellentcount=0;
+    int goodcount=0;
+    int averagecount=0;
+    int poorcount=0;
+    for (int i=0; i<recordCount; i++){
+        if(records[i].visibility == "Excellent"){
+            excellentcount++;
+        }
+        else if (records[i].visibility == "Good"){
+            goodcount++;
+        }
+        else if (records[i].visibility == "Average"){
+            averagecount++;
+        }
+        else if (records[i].visibility == "Poor"){
+            poorcount++;
+        }
+        else{
+            cout << "Invalid visibility" << endl;
+        }
 
+    }
+
+    cout << "========================================\n";
+    cout << "\n         Visibility Analysis:         \n";
+    cout << "========================================\n";
+    cout << "Visibility Level      Total Observations\n";
+    cout << "----------------------------------------\n";
+    cout << "Excellent:" <<         excellentcount<<endl;
+    cout << "Good:" <<              goodcount <<    endl;
+    cout << "Average:" <<           averagecount << endl;
+    cout << "Poor:" <<              poorcount <<    endl;
+    cout << "----------------------------------------\n";
+    cout << "Total Observations:" << recordCount << endl;
+    cout << "========================================\n";
+
+}
 // ========================================
 // FUNCTION 10: generateStatistics()
 // Assigned to: ESHAAL
