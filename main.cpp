@@ -7,8 +7,140 @@ ASTRONOMY OBSERVATION ANALYZER
 
 // ========================================
 // FUNCTION 1: addObservation()
-// Assigned to: ABU BAKAR
-// Abu Bakar will write his code here.
+bool addObservation(Observation *records, int &recordCount, int maxRecords){
+    if (records == nullptr|| recordCount < 0 || maxRecords <= 0){
+     cout << "Invalid storage or record count.\n";
+     return false;   
+    }
+    if (recordCount >= maxRecords){
+        cout << "Cannot add more observations. Storage is full.\n";
+        return  false;
+    }
+    Observation newRecord;
+     while (true){
+        newRecord.id = readIntInRange("Entre Observation ID:", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+        int comparisonCount = 0;
+        if(searchObservation(records, recordCount, newRecord.id, comparisonCount) == -1){
+            break;
+        }
+        cout << "Duplicate ID. Entre a unique ID.\n";
+     }
+      while (true){
+        cout << "Entre Object Name:";
+        getline(cin, newRecord.objectName);
+
+        if (newRecord.objectName.find_first_not_of("\t")!= string::npos){
+            break;
+        }
+        cout << "Object Name cannot be empty.\n";
+      }
+
+      while (true){
+        cout<< "Entre Object Type (Star, Planet, Galaxy, Nebula, Other):";
+        getline(cin, newRcord.objectType);
+        if (newRecord.objectType == "Star" || newRecord.objectType == "Planet" || newRecord.objectType == "Galaxy" || newRecord.objectType == "Nebula" || newRecord.objectType == "Other"){
+            break;
+        }
+        cout << "Invalid object type. Please enter a valid type.\n";
+      }
+        while (true) {
+        cout << "Enter Observation Date (YYYY-MM-DD): ";
+        getline(cin, newRecord.observationDate);
+
+        if (newRecord.observationDate.length() == 10 &&
+            newRecord.observationDate[4] == '-' &&
+            newRecord.observationDate[7] == '-') {
+
+            string yearText = newRecord.observationDate.substr(0, 4);
+            string monthText = newRecord.observationDate.substr(5, 2);
+            string dayText = newRecord.observationDate.substr(8, 2);
+
+            bool digitsOnly = true;
+
+            for (int i = 0; i < 10; i++) {
+                if (i != 4 && i != 7 &&
+                    (newRecord.observationDate[i] < '0' ||
+                     newRecord.observationDate[i] > '9')) {
+                    digitsOnly = false;
+                    break;
+                }
+            }
+
+            if (digitsOnly) {
+                int year = 0;
+                int month = 0;
+                int day = 0;
+
+                stringstream(yearText) >> year;
+                stringstream(monthText) >> month;
+                stringstream(dayText) >> day;
+
+                bool leapYear =
+                    (year % 400 == 0) ||
+                    (year % 4 == 0 && year % 100 != 0);
+
+                int daysInMonth = 31;
+
+                if (month == 4 || month == 6 ||
+                    month == 9 || month == 11) {
+                    daysInMonth = 30;
+                }
+                else if (month == 2) {
+                    daysInMonth = leapYear ? 29 : 28;
+                }
+
+                if (year >= MIN_YEAR && year <= MAX_YEAR &&
+                    month >= 1 && month <= 12 &&
+                    day >= 1 && day <= daysInMonth) {
+                    break;
+                }
+            }
+        }
+
+        cout << "Invalid date. Enter a valid YYYY-MM-DD date.\n";
+    }
+
+    newRecord.duration = readPositiveInt(
+        "Enter Observation Duration (minutes): "
+    );
+
+    while (true) {
+        cout << "Enter Visibility (Excellent/Good/Average/Poor): ";
+        getline(cin, newRecord.visibility);
+
+        if (newRecord.visibility == "Excellent" ||
+            newRecord.visibility == "Good" ||
+            newRecord.visibility == "Average" ||
+            newRecord.visibility == "Poor") {
+            break;
+        }
+
+        cout << "Invalid visibility level. Try again.\n";
+    }
+
+    while (true) {
+        cout << "Enter Observer Name: ";
+        getline(cin, newRecord.observerName);
+
+        if (newRecord.observerName.find_first_not_of(" \t") != string::npos) {
+            break;
+        }
+
+        cout << "Observer Name cannot be empty.\n";
+    }
+
+    newRecord.apparentMagnitude = readFloatValue(
+        "Enter Apparent Magnitude: "
+    );
+
+    *(records + recordCount) = newRecord;
+
+    recordCount++;
+
+    cout << "\nObservation added successfully.\n";
+
+    return true;
+}
 // ========================================
 
 // ========================================
@@ -77,8 +209,28 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
 
 // ========================================
 // FUNCTION 6: deleteObservation()
-// Assigned to: AREEB
-// Areeb will write his code here.
+bool deleteObservation(Observation *records, int &recordCount, int targetID)
+{
+    if (recordCount == 0)
+    {
+        cout << "No observations to delete" << endl;
+        return false;
+    }
+    int comparisonCount = 0;
+    int index = searchObservation(records, recordCount, targetID, comparisonCount);
+    if (index == -1)
+    {
+        cout << "Observation not found!" << endl;
+        return false;
+    }
+    for (int i = index; i < recordCount - 1; i++)
+    {
+        records[i] = records[i + 1];
+    }
+    recordCount--;
+    cout << "Observation deleted successfully!" << endl;
+    return true;
+}
 // ========================================
 
 // ========================================
