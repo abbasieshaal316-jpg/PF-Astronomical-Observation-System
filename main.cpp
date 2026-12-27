@@ -204,6 +204,29 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
 }
 // ========================================
 
+bool deleteObservation(Observation *records, int &recordCount, int targetID)
+{
+    if (recordCount == 0)
+    {
+        cout << "No observations to delete" << endl;
+        return false;
+    }
+    int comparisonCount = 0;
+    int index = searchObservation(records, recordCount, targetID, comparisonCount);
+    if (index == -1)
+    {
+        cout << "Observation not found!" << endl;
+        return false;
+    }
+    for (int i = index; i < recordCount - 1; i++)
+    {
+        records[i] = records[i + 1];
+    }
+    recordCount--;
+    cout << "Observation deleted successfully!" << endl;
+    return true;
+}
+
 // ========================================
 // FUNCTION 7: sortObservations()
 // Assigned to: ABU BAKAR
@@ -230,8 +253,22 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
 
 // ========================================
 // FUNCTION 11: generateBarChart()
-// Assigned to: AREEB
-// Areeb will write his code here.
+void generateBarChart(string *labels, int *counts, int categoryCount)
+{
+    if (categoryCount == 0)
+    {
+        return;
+    }
+    for (int i = 0; i < categoryCount; i++)
+    {
+        cout << labels[i] << ": ";
+        for (int j = 0; j < counts[i]; j++)
+        {
+            cout << "*";
+        }
+        cout << " (" << counts[i] << ")" << endl;
+    }
+}
 // ========================================
 
 // ========================================
