@@ -343,7 +343,43 @@ void generateBarChart(string *labels, int *counts, int categoryCount)
 // ========================================
 // FUNCTION 12: compareSearchAlgorithms()
 // Assigned to: FAIQ
-// Faiq will write his code here.
+void compareSearchAlgorithms(){
+    const int MAX_TEST_RECORDS = 100;
+    Observation *testRecords = new Observation[MAX_TEST_RECORDS];
+    for (int i = 0; i < MAX_TEST_RECORDS; i++){
+        testRecords[i].id = i + 1;
+    }
+    int testSizes[3] = {10, 50, 100};
+     cout << "\n============================================\n";
+    cout << "       SEARCH ALGORITHM COMPARISON\n";
+    cout << "============================================\n";
+    for (int i = 0; i < 3; i++){
+        int recordCount = testSizes[i];
+        int targetID = recordCount;
+        int linearComparisons = 0;
+        int binaryComparisons = 0;
+        searchObservation(
+            testRecords,
+            recordCount,
+            targetID,
+            linearComparisons
+        );
+        binarySearchObservation(
+            testRecords,
+            recordCount,
+            targetID,
+            binaryComparisons
+        );
+        cout << "\nRecords Tested: " << recordCount << endl;
+        cout << "Target ID: " << targetID << endl;
+        cout << "Linear Search Comparisons: " << linearComparisons << endl;
+        cout << "Binary Search Comparisons: " << binaryComparisons << endl;
+        cout << "--------------------------------------------\n";
+    }
+    cout << "\n============================================\n";
+    delete[] testRecords;
+}
+
 // ========================================
 
 // ========================================
