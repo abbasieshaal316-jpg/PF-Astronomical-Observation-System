@@ -189,7 +189,8 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
             cout << "Observation found!" << endl;
             return mid;
         }
-        else if (records[mid].id < targetID)
+        comparisonCount++;
+        if (records[mid].id < targetID)
         {
             low = mid + 1;
         }
@@ -200,36 +201,6 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
     }
     cout << "Observation not found!" << endl;
     return -1;
-}
-// ========================================
-// FUNCTION 5: updateObservation()
-// Assigned to: WAREESHA
-// Wareesha will write her code here.
-// ========================================
-
-// ========================================
-// FUNCTION 6: deleteObservation()
-bool deleteObservation(Observation *records, int &recordCount, int targetID)
-{
-    if (recordCount == 0)
-    {
-        cout << "No observations to delete" << endl;
-        return false;
-    }
-    int comparisonCount = 0;
-    int index = searchObservation(records, recordCount, targetID, comparisonCount);
-    if (index == -1)
-    {
-        cout << "Observation not found!" << endl;
-        return false;
-    }
-    for (int i = index; i < recordCount - 1; i++)
-    {
-        records[i] = records[i + 1];
-    }
-    recordCount--;
-    cout << "Observation deleted successfully!" << endl;
-    return true;
 }
 // ========================================
 
