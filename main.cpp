@@ -22,13 +22,53 @@ ASTRONOMY OBSERVATION ANALYZER
 // Assigned to: ESHAAL
 // Eshaal will write her code here.
 // ========================================
+int searchObservation(Observation *records, int recordCount, int targetID, int &comparisonCount)
+{
+    comparisonCount = 0;
+    for (int i = 0; i < recordCount; i++)
+    {
+        comparisonCount++;
+        if (records[i].id == targetID)
+        {
+            cout << "Observation found!" << endl;
+            return i;
+        }
+    }
+    cout << "Observation not found!" << endl;
+    return -1;
+}
 
 // ========================================
 // FUNCTION 4: binarySearchObservation()
 // Assigned to: ESHAAL
 // Eshaal will write her code here.
 // ========================================
-
+int binarySearchObservation(Observation *records, int recordCount, int targetID, int &comparisonCount)
+{
+    comparisonCount = 0;
+    int low = 0;
+    int high = recordCount - 1;
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+        comparisonCount++;
+        if (records[mid].id == targetID)
+        {
+            cout << "Observation found!" << endl;
+            return mid;
+        }
+        else if (records[mid].id < targetID)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+    cout << "Observation not found!" << endl;
+    return -1;
+}
 // ========================================
 // FUNCTION 5: updateObservation()
 // Assigned to: WAREESHA
