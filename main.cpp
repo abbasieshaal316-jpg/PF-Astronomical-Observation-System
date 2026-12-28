@@ -405,8 +405,37 @@ bool deleteObservation(Observation *records, int &recordCount, int targetID)
 
 // ========================================
 // FUNCTION 7: sortObservations()
-// Assigned to: ABU BAKAR
-// Abu Bakar will write his code here.
+void sortObservations(Observation* records, int recordCount) {
+
+    if (records == nullptr || recordCount < 2) {
+        return;
+    }
+
+    for (int i = 0; i < recordCount - 1; i++) {
+
+        bool swapped = false;
+
+        for (int j = 0; j < recordCount - i - 1; j++) {
+
+            if ((records + j)->id > (records + j + 1)->id) {
+
+                Observation temp = *(records + j);
+
+                *(records + j) = *(records + j + 1);
+
+                *(records + j + 1) = temp;
+
+                swapped = true;
+            }
+        }
+
+        if (!swapped) {
+            break;
+        }
+    }
+
+    cout << "Observations sorted successfully by ID.\n";
+}
 // ========================================
 
 // ========================================
@@ -627,8 +656,58 @@ void compareSearchAlgorithms(){
 
 // ========================================
 // FUNCTION 13: saveToFile()
-// Assigned to: ABU BAKAR
-// Abu Bakar will write his code here.
+bool saveToFile(Observation* records, int recordCount, const string& fileName) {
+
+    if (recordCount < 0 || (recordCount > 0 && records == nullptr)) {
+        cout << "Invalid data. File could not be saved.\n";
+        return false;
+    }
+
+    ofstream outFile(fileName);
+
+    if (!outFile.is_open()) {
+        cout << "Unable to open file for saving.\n";
+        return false;
+    }
+
+    outFile << setprecision(numeric_limits<float>::max_digits10);
+
+    for (int i = 0; i < recordCount; i++) {
+
+        outFile << (records + i)->id << '\n';
+        outFile << (records + i)->objectName << '\n';
+        outFile << (records + i)->objectType << '\n';
+        outFile << (records + i)->observationDate << '\n';
+        outFile << (records + i)->duration << '\n';
+        outFile << (records + i)->visibility << '\n';
+        outFile << (records + i)->observerName << '\n';
+        outFile << (records + i)->apparentMagnitude << '\n';
+
+        if (!outFile) {
+            outFile.close();
+            cout << "Error occurred while writing data.\n";
+            return false;
+        }
+    }
+
+    outFile.flush();
+
+    if (!outFile) {
+        outFile.close();
+        cout << "Error occurred while saving data.\n";
+        return false;
+    }
+
+    outFile.close();
+
+    if (outFile.fail()) {
+        cout << "File could not be closed properly.\n";
+        return false;
+    }
+
+    cout << "Observations saved successfully.\n";
+    return true;
+}
 // ========================================
 
 // ========================================
