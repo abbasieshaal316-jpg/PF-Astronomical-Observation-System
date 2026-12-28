@@ -1,12 +1,15 @@
 /*
-
 ASTRONOMY OBSERVATION ANALYZER
-
-
 */
 #include <iostream>
 #include <string>
 #include <iomanip>
+#include <algorithm>
+#include <fstream>
+#include <sstream>
+#include <cmath>
+#include <filesystem>
+using namespace std;
 
 // ========================================
 // FUNCTION 1: addObservation()
@@ -750,15 +753,36 @@ bool loadFromFile(Observation *records, int &recordCount,
     return true;
 }
 // ========================================
+struct Observation
+{
+    int id;
+    string objectName;
+    int duration;
+    float apparentMagnitude;
+};
 
+int main()
+{
+    int recordCount = 0;
+    int maxRecords = 100;
+
+    Observation *records = new Observation[maxRecords];
+
+    // Program logic
+
+    delete[] records;
+    return 0;
+}
 // ========================================
 // FUNCTION 15: mainMenu()
 // Assigned to: WAREESHA
 // Wareesha will write her code here.
 // ========================================
+
 void mainMenu(Observation *records, int &recordCount, int maxRecords, const string &fileName)
 {
-    int choice, targetID, comparisonCount, index;
+    int choice, targetID, comparisonCount = 0, index;
+
     do
     {
         cout << "\n========================================\n";
@@ -780,25 +804,53 @@ void mainMenu(Observation *records, int &recordCount, int maxRecords, const stri
         cout << "14. Load from File\n";
         cout << "0. Exit\n";
         cout << "========================================\n";
+
         choice = readIntInRange("Enter your choice: ", 0, 14);
+
         switch (choice)
         {
             case 1:
                 addObservation(records, recordCount, maxRecords);
                 break;
+
             case 2:
                 displayObservations(records, recordCount);
                 break;
+
             case 3:
-                targetID = readIntInRange("Enter Observation ID: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                if (recordCount == 0)
+                {
+                    cout << "No observations available.\n";
+                    break;
+                }
+
+                comparisonCount = 0;
+
+                targetID = readIntInRange("Enter Observation ID: ",
+                                          MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+
                 index = searchObservation(records, recordCount, targetID, comparisonCount);
+
                 if (index != -1)
                 {
                     displayObservations(records + index, 1);
                 }
+                else
+                {
+                    cout << "Observation not found.\n";
+                }
+
                 cout << "Comparisons: " << comparisonCount << endl;
                 break;
+
             case 4:
+                if (recordCount == 0)
+                {
+                    cout << "No observations available.\n";
+                    break;
+                }
+
+                // Sort records by ID before binary search
                 for (int i = 0; i < recordCount - 1; i++)
                 {
                     for (int j = 0; j < recordCount - i - 1; j++)
@@ -809,38 +861,79 @@ void mainMenu(Observation *records, int &recordCount, int maxRecords, const stri
                         }
                     }
                 }
-                targetID = readIntInRange("Enter Observation ID: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+
+                comparisonCount = 0;
+
+                targetID = readIntInRange("Enter Observation ID: ",
+                                          MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+
                 index = binarySearchObservation(records, recordCount, targetID, comparisonCount);
+
                 if (index != -1)
                 {
                     displayObservations(records + index, 1);
                 }
+                else
+                {
+                    cout << "Observation not found.\n";
+                }
+
                 cout << "Comparisons: " << comparisonCount << endl;
                 break;
+
             case 5:
-                targetID = readIntInRange("Enter ID to update: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                if (recordCount == 0)
+                {
+                    cout << "No observations available.\n";
+                    break;
+                }
+
+                targetID = readIntInRange("Enter ID to update: ",
+                                          MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+
                 updateObservation(records, recordCount, targetID);
                 break;
+
             case 6:
-                targetID = readIntInRange("Enter ID to delete: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                if (recordCount == 0)
+                {
+                    cout << "No observations available.\n";
+                    break;
+                }
+
+                targetID = readIntInRange("Enter ID to delete: ",
+                                          MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+
                 deleteObservation(records, recordCount, targetID);
                 break;
+
             case 7:
                 sortObservations(records, recordCount);
                 break;
+
             case 8:
                 objectWiseAnalysis(records, recordCount);
                 break;
+
             case 9:
                 visibilityAnalysis(records, recordCount);
                 break;
+
             case 10:
                 generateStatistics(records, recordCount);
                 break;
+
             case 11:
             {
+                if (recordCount == 0)
+                {
+                    cout << "No observations available.\n";
+                    break;
+                }
+
                 string labels[4] = {"Excellent", "Good", "Average", "Poor"};
                 int counts[4] = {0};
+
                 for (int i = 0; i < recordCount; i++)
                 {
                     for (int j = 0; j < 4; j++)
@@ -852,30 +945,65 @@ void mainMenu(Observation *records, int &recordCount, int maxRecords, const stri
                         }
                     }
                 }
+
                 cout << "\nVisibility Bar Chart:\n";
                 generateBarChart(labels, counts, 4);
                 break;
             }
+
             case 12:
                 compareSearchAlgorithms();
                 break;
+
             case 13:
                 saveToFile(records, recordCount, fileName);
                 break;
+
             case 14:
                 loadFromFile(records, recordCount, maxRecords, fileName);
                 break;
+
             case 0:
                 cout << "Exiting program. Goodbye!" << endl;
                 break;
+
+            default:
+                cout << "Invalid choice.\n";
         }
+
     } while (choice != 0);
 }
-// ========================================
-// MAIN FUNCTION
-// ========================================
+
 
 int main()
 {
-return 0;
+    int maxRecords;
+    int recordCount = 0;
+
+    string fileName = "observations.txt";
+
+    cout << "========================================\n";
+    cout << "   ASTRONOMY OBSERVATION ANALYZER\n";
+    cout << "========================================\n";
+
+    maxRecords = readIntInRange(
+        "Enter maximum number of observations: ",
+        1,
+        1000
+    );
+
+    // Allocate dynamic memory
+    Observation *records = new Observation[maxRecords];
+
+    // Call the main menu
+    mainMenu(records, recordCount, maxRecords, fileName);
+
+    // Release allocated memory
+    delete[] records;
+    records = nullptr;
+
+    cout << "\nMemory released successfully.\n";
+    cout << "Program terminated successfully.\n";
+
+    return 0;
 }
