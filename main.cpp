@@ -390,8 +390,245 @@ void compareSearchAlgorithms(){
 
 // ========================================
 // FUNCTION 14: loadFromFile()
-// Assigned to: AREEB
-// Areeb will write his code here.
+#include <iostream>
+#include <string>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <filesystem>
+#include <cmath>
+bool loadFromFile(Observation *records, int &recordCount,
+                  int maxRecords, const string &fileName)
+{
+    ifstream inFile(fileName);
+
+    if (!inFile.is_open())
+    {
+        error_code ec;
+
+        if (!filesystem::exists(fileName, ec) && !ec)
+        {
+            recordCount = 0;
+            return true;
+        }
+
+        cout << "Unable to open file!" << endl;
+        return false;
+    }
+
+    string line;
+    string extra;
+    Observation temp;
+
+    int validCount = 0;
+    int loadedCount = 0;
+
+    // First pass: validation and second pass: loading
+
+    for (int pass = 1; pass <= 2; pass++)
+    {
+        int lineNumber = 0;
+
+        while (getline(inFile, line))
+        {
+            lineNumber++;
+
+            istringstream row(line);
+
+            // Extract all eight fields
+
+            if (!(row >> temp.id
+                      >> quoted(temp.objectName)
+                      >> quoted(temp.objectType)
+                      >> temp.observationDate
+                      >> temp.duration
+                      >> temp.visibility
+                      >> quoted(temp.observerName)
+                      >> temp.apparentMagnitude))
+            {
+                cout << "Invalid record at line "
+                     << lineNumber << endl;
+                return false;
+            }
+
+            // Check for extra fields
+
+            if (row >> extra)
+            {
+                cout << "Extra fields found!" << endl;
+                return false;
+            }
+
+            // Validate ID, duration, names and magnitude
+
+            if (temp.id <= 0 || temp.duration <= 0 ||
+                temp.objectName.find_first_not_of(" \t") == string::npos ||
+                temp.objectType.find_first_not_of(" \t") == string::npos ||
+                temp.observerName.find_first_not_of(" \t") == string::npos ||
+                !isfinite(temp.apparentMagnitude))
+            {
+                cout << "Invalid observation data!" << endl;
+                return false;
+            }
+
+            // Validate visibility
+
+            if (temp.visibility != "Excellent" &&
+                temp.visibility != "Good" &&
+                temp.visibility != "Average" &&
+                temp.visibility != "Poor")
+            {
+                cout << "Invalid visibility!" << endl;
+                return false;
+            }
+
+            // Validate date format
+
+            string date = temp.observationDate;
+
+            if (date.length() != 10 ||
+                date[4] != '-' || date[7] != '-')
+            {
+                cout << "Invalid date format!" << endl;
+                return false;
+            }
+
+            for (int i = 0; i < 10; i++)
+            {
+                if (i == 4 || i == 7)
+                {
+                    continue;
+                }
+
+                if (date[i] < '0' || date[i] > '9')
+                {
+                    cout << "Invalid date!" << endl;
+                    return false;
+                }
+            }
+
+            int year = stoi(date.substr(0, 4));
+            int month = stoi(date.substr(5, 2));
+            int day = stoi(date.substr(8, 2));
+
+            if (year <= 0 || month < 1 || month > 12)
+            {
+                cout << "Invalid year or month!" << endl;
+                return false;
+            }
+
+            int daysInMonth[12] =
+            {
+                31, 28, 31, 30, 31, 30,
+                31, 31, 30, 31, 30, 31
+            };
+
+            // Check for leap year
+
+            if (year % 400 == 0 ||
+                (year % 4 == 0 && year % 100 != 0))
+            {
+                daysInMonth[1] = 29;
+            }
+
+            if (day < 1 || day > daysInMonth[month - 1])
+            {
+                cout << "Invalid day!" << endl;
+                return false;
+            }
+
+            // First pass: count valid observations
+
+            if (pass == 1)
+            {
+                validCount++;
+            }
+
+            // Second pass: load observations
+
+            else
+            {
+                if (loadedCount >= maxRecords)
+                {
+                    cout << "Array capacity exceeded!" << endl;
+                    return false;
+                }
+
+                // Check for duplicate IDs
+
+                for (int i = 0; i < loadedCount; i++)
+                {
+                    if (records[i].id == temp.id)
+                    {
+                        cout << "Duplicate ID found!" << endl;
+                        return false;
+                    }
+                }
+
+                records[loadedCount] = temp;
+                loadedCount++;
+            }
+        }
+
+        // Check for file reading errors
+
+        if (inFile.bad() || !inFile.eof())
+        {
+            cout << "File reading error!" << endl;
+            return false;
+        }
+
+        // After first pass, check capacity and reset file
+
+        if (pass == 1)
+        {
+            if (validCount > maxRecords)
+            {
+                cout << "Insufficient array capacity!" << endl;
+                cout << "Required capacity: "
+                     << validCount << endl;
+                return false;
+            }
+
+            inFile.clear();
+            inFile.seekg(0);
+
+            if (inFile.fail())
+            {
+                cout << "Unable to reset file!" << endl;
+                return false;
+            }
+        }
+    }
+
+    // Verify complete loading
+
+    if (loadedCount != validCount)
+    {
+        cout << "Incomplete file loading!" << endl;
+        return false;
+    }
+
+    // Close the file
+
+    inFile.clear();
+    inFile.close();
+
+    if (inFile.fail())
+    {
+        cout << "Error closing file!" << endl;
+        return false;
+    }
+
+    // Update the original record count
+
+    recordCount = loadedCount;
+
+    cout << recordCount
+         << " observations loaded successfully!" << endl;
+
+    return true;
+}
 // ========================================
 
 // ========================================
