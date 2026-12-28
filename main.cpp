@@ -227,8 +227,33 @@ int binarySearchObservation(Observation *records, int recordCount, int targetID,
 
 // Part 5 :Wareesha 
 //=========================
-
-
+bool updateObservation(Observation *records, int recordCount, int targetID)
+{
+    int comparisonCount = 0;
+    int index = searchObservation(records, recordCount, targetID, comparisonCount);
+    if (index == -1)
+    {
+        return false;
+    }
+    Observation updatedRecord[1];
+    int tempCount = 0;
+    cout << "\nEnter updated observation details:\n";
+    if (!addObservation(updatedRecord, tempCount, 1))
+    {
+        return false;
+    }
+    for (int i = 0; i < recordCount; i++)
+    {
+        if (i != index && records[i].id == updatedRecord[0].id)
+        {
+            cout << "Duplicate observation ID!" << endl;
+            return false;
+        }
+    }
+    records[index] = updatedRecord[0];
+    cout << "Observation updated successfully!" << endl;
+    return true;
+}
 
 //=========================
 //Part 6:Areeb
@@ -266,7 +291,49 @@ bool deleteObservation(Observation *records, int &recordCount, int targetID)
 // Assigned to: WAREESHA
 // Wareesha will write her code here.
 // ========================================
-
+void objectWiseAnalysis(Observation *records, int recordCount)
+{
+    if (recordCount == 0)
+    {
+        cout << "No observations to analyze." << endl;
+        return;
+    }
+    const int categoryCount = 5;
+    string labels[categoryCount] = {"Star", "Planet", "Galaxy", "Nebula", "Other"};
+    int counts[categoryCount] = {0};
+    long long totalDuration[categoryCount] = {0};
+    for (int i = 0; i < recordCount; i++)
+    {
+        for (int j = 0; j < categoryCount; j++)
+        {
+            if (records[i].objectType == labels[j])
+            {
+                counts[j]++;
+                totalDuration[j] += records[i].duration;
+                break;
+            }
+        }
+    }
+    cout << "\n========== OBJECT WISE ANALYSIS ==========\n";
+    cout << left << setw(15) << "Object Type" << setw(10) << "Count"
+         << setw(18) << "Avg. Duration" << setw(15) << "Percentage" << endl;
+    cout << "----------------------------------------------------------\n";
+    for (int i = 0; i < categoryCount; i++)
+    {
+        double percentage = counts[i] * 100.0 / recordCount;
+        double averageDuration = 0;
+        if (counts[i] > 0)
+        {
+            averageDuration = static_cast<double>(totalDuration[i]) / counts[i];
+        }
+        cout << left << setw(15) << labels[i] << setw(10) << counts[i]
+             << fixed << setprecision(2) << setw(18) << averageDuration
+             << percentage << "%" << endl;
+    }
+    cout << "Total Observations: " << recordCount << endl;
+    cout << "\nObject Wise Bar Chart:\n";
+    generateBarChart(labels, counts, categoryCount);
+}
 // ========================================
 // FUNCTION 9: visibilityAnalysis()
 // Assigned to: FAIQ
@@ -319,7 +386,60 @@ void visibilityAnalysis(Observation*records, int recordCount){
 // Assigned to: ESHAAL
 // Eshaal will write her code here.
 // ========================================
-
+void generateStatistics(Observation *records, int recordCount)
+{
+    if (recordCount == 0)
+    {
+        cout << "No observations available." << endl;
+        return;
+    }
+    long long totalDuration = 0;
+    double totalMagnitude = 0;
+    int longestIndex = 0;
+    int shortestIndex = 0;
+    int brightestIndex = 0;
+    int faintestIndex = 0;
+    for (int i = 0; i < recordCount; i++)
+    {
+        totalDuration += records[i].duration;
+        totalMagnitude += records[i].apparentMagnitude;
+        if (records[i].duration > records[longestIndex].duration)
+        {
+            longestIndex = i;
+        }
+        if (records[i].duration < records[shortestIndex].duration)
+        {
+            shortestIndex = i;
+        }
+        if (records[i].apparentMagnitude < records[brightestIndex].apparentMagnitude)
+        {
+            brightestIndex = i;
+        }
+        if (records[i].apparentMagnitude > records[faintestIndex].apparentMagnitude)
+        {
+            faintestIndex = i;
+        }
+    }
+    double averageDuration = static_cast<double>(totalDuration) / recordCount;
+    double averageMagnitude = totalMagnitude / recordCount;
+    cout << "\n========================================\n";
+    cout << "       OBSERVATION STATISTICS\n";
+    cout << "========================================\n";
+    cout << fixed << setprecision(2);
+    cout << "Total Observations: " << recordCount << endl;
+    cout << "Total Duration: " << totalDuration << " minutes" << endl;
+    cout << "Average Duration: " << averageDuration << " minutes" << endl;
+    cout << "Longest Observation: " << records[longestIndex].objectName
+         << " (" << records[longestIndex].duration << " minutes)" << endl;
+    cout << "Shortest Observation: " << records[shortestIndex].objectName
+         << " (" << records[shortestIndex].duration << " minutes)" << endl;
+    cout << "Average Apparent Magnitude: " << averageMagnitude << endl;
+    cout << "Brightest Object: " << records[brightestIndex].objectName
+         << " (" << records[brightestIndex].apparentMagnitude << ")" << endl;
+    cout << "Faintest Object: " << records[faintestIndex].objectName
+         << " (" << records[faintestIndex].apparentMagnitude << ")" << endl;
+    cout << "========================================\n";
+}
 // ========================================
 // FUNCTION 11: generateBarChart()
 void generateBarChart(string *labels, int *counts, int categoryCount)
@@ -636,7 +756,121 @@ bool loadFromFile(Observation *records, int &recordCount,
 // Assigned to: WAREESHA
 // Wareesha will write her code here.
 // ========================================
-
+void mainMenu(Observation *records, int &recordCount, int maxRecords, const string &fileName)
+{
+    int choice, targetID, comparisonCount, index;
+    do
+    {
+        cout << "\n========================================\n";
+        cout << "     ASTRONOMY OBSERVATION ANALYZER\n";
+        cout << "========================================\n";
+        cout << "1. Add Observation\n";
+        cout << "2. Display Observations\n";
+        cout << "3. Linear Search\n";
+        cout << "4. Binary Search\n";
+        cout << "5. Update Observation\n";
+        cout << "6. Delete Observation\n";
+        cout << "7. Sort Observations\n";
+        cout << "8. Object Wise Analysis\n";
+        cout << "9. Visibility Analysis\n";
+        cout << "10. Generate Statistics\n";
+        cout << "11. Generate Bar Chart\n";
+        cout << "12. Compare Search Algorithms\n";
+        cout << "13. Save to File\n";
+        cout << "14. Load from File\n";
+        cout << "0. Exit\n";
+        cout << "========================================\n";
+        choice = readIntInRange("Enter your choice: ", 0, 14);
+        switch (choice)
+        {
+            case 1:
+                addObservation(records, recordCount, maxRecords);
+                break;
+            case 2:
+                displayObservations(records, recordCount);
+                break;
+            case 3:
+                targetID = readIntInRange("Enter Observation ID: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                index = searchObservation(records, recordCount, targetID, comparisonCount);
+                if (index != -1)
+                {
+                    displayObservations(records + index, 1);
+                }
+                cout << "Comparisons: " << comparisonCount << endl;
+                break;
+            case 4:
+                for (int i = 0; i < recordCount - 1; i++)
+                {
+                    for (int j = 0; j < recordCount - i - 1; j++)
+                    {
+                        if (records[j].id > records[j + 1].id)
+                        {
+                            swap(records[j], records[j + 1]);
+                        }
+                    }
+                }
+                targetID = readIntInRange("Enter Observation ID: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                index = binarySearchObservation(records, recordCount, targetID, comparisonCount);
+                if (index != -1)
+                {
+                    displayObservations(records + index, 1);
+                }
+                cout << "Comparisons: " << comparisonCount << endl;
+                break;
+            case 5:
+                targetID = readIntInRange("Enter ID to update: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                updateObservation(records, recordCount, targetID);
+                break;
+            case 6:
+                targetID = readIntInRange("Enter ID to delete: ", MIN_OBSERVATION_ID, MAX_OBSERVATION_ID);
+                deleteObservation(records, recordCount, targetID);
+                break;
+            case 7:
+                sortObservations(records, recordCount);
+                break;
+            case 8:
+                objectWiseAnalysis(records, recordCount);
+                break;
+            case 9:
+                visibilityAnalysis(records, recordCount);
+                break;
+            case 10:
+                generateStatistics(records, recordCount);
+                break;
+            case 11:
+            {
+                string labels[4] = {"Excellent", "Good", "Average", "Poor"};
+                int counts[4] = {0};
+                for (int i = 0; i < recordCount; i++)
+                {
+                    for (int j = 0; j < 4; j++)
+                    {
+                        if (records[i].visibility == labels[j])
+                        {
+                            counts[j]++;
+                            break;
+                        }
+                    }
+                }
+                cout << "\nVisibility Bar Chart:\n";
+                generateBarChart(labels, counts, 4);
+                break;
+            }
+            case 12:
+                compareSearchAlgorithms();
+                break;
+            case 13:
+                saveToFile(records, recordCount, fileName);
+                break;
+            case 14:
+                loadFromFile(records, recordCount, maxRecords, fileName);
+                break;
+            case 0:
+                cout << "Exiting program. Goodbye!" << endl;
+                break;
+        }
+    } while (choice != 0);
+}
 // ========================================
 // MAIN FUNCTION
 // ========================================
