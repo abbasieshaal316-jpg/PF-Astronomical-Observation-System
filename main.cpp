@@ -9,8 +9,128 @@ ASTRONOMY OBSERVATION ANALYZER
 #include <sstream>
 #include <cmath>
 #include <filesystem>
+#include <limits>
 using namespace std;
+// Function Prototypes
+struct Observation
+{
+    int id;
+    string objectName;
+    string objectType;
+    string observationDate;
+    int duration;
+    string visibility;
+    string observerName;
+    float apparentMagnitude;
+};
 
+const int MIN_OBSERVATION_ID = 1;
+const int MAX_OBSERVATION_ID = 999999;
+
+const int MIN_YEAR = 1900;
+const int MAX_YEAR = 2100;
+
+// Helper Function 1: Integer Input Validation
+int readIntInRange(string message, int minValue, int maxValue)
+{
+    int value;
+
+    while (true)
+    {
+        cout << message;
+
+        if (cin >> value)
+        {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            if (value >= minValue && value <= maxValue)
+            {
+                return value;
+            }
+        }
+        else
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+
+        cout << "Invalid input. Please try again.\n";
+    }
+}
+
+
+// Helper Function 2: Positive Integer Input
+int readPositiveInt(string message)
+{
+    return readIntInRange(
+        message,
+        1,
+        numeric_limits<int>::max()
+    );
+}
+
+
+// Helper Function 3: Float Input Validation
+float readFloatValue(string message)
+{
+    float value;
+
+    while (true)
+    {
+        cout << message;
+
+        if (cin >> value)
+        {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            if (isfinite(value))
+            {
+                return value;
+            }
+        }
+        else
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+
+        cout << "Invalid input. Please enter a valid number.\n";
+    }
+}
+
+bool addObservation(Observation *records, int &recordCount, int maxRecords);
+
+void displayObservations(Observation *records, int recordCount);
+
+int searchObservation(Observation *records, int recordCount,
+                      int targetID, int &comparisonCount);
+
+int binarySearchObservation(Observation *records, int recordCount,
+                            int targetID, int &comparisonCount);
+
+bool updateObservation(Observation *records, int recordCount, int targetID);
+
+bool deleteObservation(Observation *records, int &recordCount, int targetID);
+
+void sortObservations(Observation *records, int recordCount);
+
+void objectWiseAnalysis(Observation *records, int recordCount);
+
+void visibilityAnalysis(Observation *records, int recordCount);
+
+void generateStatistics(Observation *records, int recordCount);
+
+void generateBarChart(string *labels, int *counts, int categoryCount);
+
+void compareSearchAlgorithms();
+
+void saveToFile(Observation *records, int recordCount, const string &fileName);
+
+bool loadFromFile(Observation *records, int &recordCount,
+                  int maxRecords, const string &fileName);
+
+void mainMenu(Observation *records, int &recordCount,
+              int maxRecords, const string &fileName);
 // ========================================
 // FUNCTION 1: addObservation()
 bool addObservation(Observation *records, int &recordCount, int maxRecords){
@@ -513,13 +633,6 @@ void compareSearchAlgorithms(){
 
 // ========================================
 // FUNCTION 14: loadFromFile()
-#include <iostream>
-#include <string>
-#include <fstream>
-#include <sstream>
-#include <iomanip>
-#include <filesystem>
-#include <cmath>
 bool loadFromFile(Observation *records, int &recordCount,
                   int maxRecords, const string &fileName)
 {
@@ -529,7 +642,7 @@ bool loadFromFile(Observation *records, int &recordCount,
     {
         error_code ec;
 
-        if (!filesystem::exists(fileName, ec) && !ec)
+        if (!std::filesystem::exists(fileName, ec) && !ec)
         {
             recordCount = 0;
             return true;
@@ -753,26 +866,8 @@ bool loadFromFile(Observation *records, int &recordCount,
     return true;
 }
 // ========================================
-struct Observation
-{
-    int id;
-    string objectName;
-    int duration;
-    float apparentMagnitude;
-};
 
-int main()
-{
-    int recordCount = 0;
-    int maxRecords = 100;
 
-    Observation *records = new Observation[maxRecords];
-
-    // Program logic
-
-    delete[] records;
-    return 0;
-}
 // ========================================
 // FUNCTION 15: mainMenu()
 // Assigned to: WAREESHA
