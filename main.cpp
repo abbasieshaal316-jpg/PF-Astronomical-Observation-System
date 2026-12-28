@@ -124,7 +124,7 @@ void generateBarChart(string *labels, int *counts, int categoryCount);
 
 void compareSearchAlgorithms();
 
-void saveToFile(Observation *records, int recordCount, const string &fileName);
+bool saveToFile(Observation *records, int recordCount, const string &fileName);
 
 bool loadFromFile(Observation *records, int &recordCount,
                   int maxRecords, const string &fileName);
